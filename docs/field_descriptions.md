@@ -65,7 +65,7 @@ Vector and raster maps with geographic coordinates, continuously updated.
     +proj=tmerc +lon_0=0 +lat_0=0 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs
     ```
 - If it has the suffix wgs84, it is a raster map projected into the WGS84 coordinate system for vector map drawing.
-* vector: OpenStreetMap vector map similar to the LaneLet2 standard (<mark>FIDRT is better, others are still under revision</mark>).
+* vector: OpenStreetMap vector map similar to the LaneLet2 standard (<mark>All the maps have been revised</mark>).
 
 ###### signal
 
@@ -147,20 +147,20 @@ Complete trajectory of motor vehicles (MVs) with information on time of entry an
 
 This is the traffic conflict situation after merging each video, and the time corresponding to minTTC is selected for recording.
 
-| Field           | Category          | Description                                                                                                                      | Unit / Values                       |
-|:--------------- |:----------------- |:-------------------------------------------------------------------------------------------------------------------------------- |:----------------------------------- |
-| `Scene`         | Event Context     | The ID of the video where the conflict occurs.                                                                                   | -                                   |
-| `Frame`         | Event Context     | The specific frame number when the conflict reaches its minimum Time-to-Collision (MTTC).                                        | -                                   |
-| `Car 1 ID`      | Participants      | The unique identifier of the first vehicle involved in the conflict.                                                             | -                                   |
-| `Car 2 ID`      | Participants      | The unique identifier of the second vehicle involved in the conflict.                                                            | -                                   |
-| `Car 1 X`       | Participant State | The world x-coordinate of Car 1 at the moment of conflict.                                                                       | meters                              |
-| `Car 1 Y`       | Participant State | The world y-coordinate of Car 1 at the moment of conflict.                                                                       | meters                              |
-| `Car 2 X`       | Participant State | The world x-coordinate of Car 2 at the moment of conflict.                                                                       | meters                              |
-| `Car 2 Y`       | Participant State | The world y-coordinate of Car 2 at the moment of conflict.                                                                       | meters                              |
-| `diff`          | Conflict Metrics  | The minimum spatial distance between the two vehicles during the interaction.                                                    | meters                              |
-| `TTC`           | Conflict Metrics  | Time-to-Collision: The time remaining until two vehicles would collide if they maintain their current speed and course.          | seconds                             |
-| `MTTC`          | Conflict Metrics  | Minimum Time-to-Collision: The minimum TTC value observed during the entire interaction, representing the point of highest risk. | seconds                             |
-| `conflict_type` | Conflict Metrics  | The classification of the conflict based on vehicle trajectories.                                                                | rear end, sideswipe, angle, head on |
+| Field           | Category          | Description                                                                                                             | Unit / Values                       |
+|:--------------- |:----------------- |:----------------------------------------------------------------------------------------------------------------------- |:----------------------------------- |
+| `Scene`         | Event Context     | The ID of the video where the conflict occurs.                                                                          | -                                   |
+| `Frame`         | Event Context     | The specific frame number when the conflict reaches its minimum Time-to-Collision (MTTC).                               | -                                   |
+| `Car 1 ID`      | Participants      | The unique identifier of the first vehicle involved in the conflict.                                                    | -                                   |
+| `Car 2 ID`      | Participants      | The unique identifier of the second vehicle involved in the conflict.                                                   | -                                   |
+| `Car 1 X`       | Participant State | The world x-coordinate of Car 1 at the moment of conflict.                                                              | meters                              |
+| `Car 1 Y`       | Participant State | The world y-coordinate of Car 1 at the moment of conflict.                                                              | meters                              |
+| `Car 2 X`       | Participant State | The world x-coordinate of Car 2 at the moment of conflict.                                                              | meters                              |
+| `Car 2 Y`       | Participant State | The world y-coordinate of Car 2 at the moment of conflict.                                                              | meters                              |
+| `diff`          | Participant State | The minimal angular difference between the yaw angles of the two vehicles, normalized to [0°, 180°].                    | degrees                             |
+| `TTC`           | Conflict Metrics  | Time-to-Collision: The time remaining until two vehicles would collide if they maintain their current speed and course. | seconds                             |
+| `MTTC`          | Conflict Metrics  | Modified TTC that takes acceleration into account at the current moment                                                 | seconds                             |
+| `conflict_type` | Conflict Metrics  | The classification of the conflict based on vehicle trajectories.                                                       | rear end, sideswipe, angle, head on |
 
 The calculation results of the conflict in the public dataset are being sorted out, and the information is as follows.
 
